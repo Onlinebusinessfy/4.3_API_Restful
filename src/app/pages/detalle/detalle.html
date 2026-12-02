@@ -1,1 +1,45 @@
-<p>detalle works!</p>
+<section class="detalle">
+
+  @if (cargando()) {
+    <h2>Cargando personaje...</h2>
+  }
+
+  @else if (error()) {
+    <h2>No se encontró el personaje</h2>
+    <p>El personaje que buscas no existe.</p>
+
+    <a routerLink="/catalogo" class="btn-volver">
+      Volver al catálogo
+    </a>
+  }
+
+  @else if (personaje(); as p) {
+    <div class="detalle-contenido">
+
+      <img
+        [src]="p.image"
+        [alt]="p.name"
+      >
+
+      <div class="detalle-informacion">
+
+        <h1>{{ p.name }}</h1>
+
+        <p><strong>ID:</strong> {{ p.id }}</p>
+        <p><strong>Estado:</strong> {{ p.status }}</p>
+        <p><strong>Especie:</strong> {{ p.species }}</p>
+        <p><strong>Tipo:</strong> {{ p.type || 'Desconocido' }}</p>
+        <p><strong>Género:</strong> {{ p.gender }}</p>
+        <p><strong>Origen:</strong> {{ p.origin.name }}</p>
+        <p><strong>Ubicación:</strong> {{ p.location.name }}</p>
+
+        <a routerLink="/catalogo" class="btn-volver">
+          Volver al catálogo
+        </a>
+
+      </div>
+
+    </div>
+  }
+
+</section>
