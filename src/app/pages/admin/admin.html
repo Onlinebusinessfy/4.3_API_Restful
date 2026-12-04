@@ -1,1 +1,71 @@
-<p>admin works!</p>
+
+<section class="admin">
+
+  <div class="admin-contenido">
+
+    <span class="subtitulo">GESTIÓN DEL SISTEMA</span>
+
+    <h1>Panel de administración</h1>
+
+    <p class="descripcion">
+      Bienvenido al panel administrativo.
+      Desde aquí puedes registrar cambios.
+    </p>
+
+    <div class="card admin-card">
+
+      <div class="card-body">
+
+        <h3 class="card-title">
+          Formulario de administración
+        </h3>
+
+        <p class="card-text">
+          Escribe los cambios que deseas realizar.
+        </p>
+
+        <form (ngSubmit)="guardarCambios()">
+
+          <div class="mb-3">
+
+            <label for="cambios" class="form-label">
+              Descripción del cambio
+            </label>
+
+            <textarea
+              id="cambios"
+              class="form-control"
+              rows="5"
+              [value]="contenido"
+              (input)="contenido = $any($event.target).value; hayCambios = true; error = false"
+              placeholder="Escribe aquí..."
+            ></textarea>
+
+          </div>
+
+          @if (error) {
+            <div class="alert alert-danger" role="alert">
+              Debes escribir una descripción antes de guardar.
+            </div>
+          }
+
+          <button
+            type="submit"
+            class="btn btn-primary">
+            Guardar cambios
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <p class="nota-admin">
+      Puedes intentar salir para comprobar el funcionamiento
+      del guard de cambios no guardados.
+    </p>
+
+  </div>
+
+</section>

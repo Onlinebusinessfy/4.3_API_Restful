@@ -1,78 +1,599 @@
+
 :host {
   display: block;
   min-height: 100vh;
 }
 
-nav {
+/* ========================================
+   NAVBAR PRINCIPAL
+======================================== */
+
+.app-navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 18px 25px;
-  background: rgba(8, 13, 19, 0.92);
+  background: rgba(8, 13, 19, 0.96) !important;
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(181, 237, 99, 0.2);
+  padding: 12px 30px;
 }
 
-nav::before {
-  content: 'RICK & MORTY';
-  margin-right: 30px;
-  color: #b5ed63;
+/* Marca de la aplicación */
+.app-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  color: #f4f7fa !important;
   font-family: 'Orbitron', sans-serif;
   font-weight: 800;
-  letter-spacing: 2px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
 }
 
-nav a {
-  padding: 10px 17px;
+.app-navbar .navbar-brand:hover {
+  color: #b5ed63 !important;
+}
+
+/* Icono de la marca */
+.marca-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  border-radius: 10px;
+  background: #b5ed63;
+  color: #101923;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+}
+
+/* ========================================
+   ENLACES DE NAVEGACIÓN
+======================================== */
+
+.app-navbar .nav-link {
+  position: relative;
+  padding: 10px 16px;
+  margin: 0 4px;
   border-radius: 9px;
-  color: #a4b0bc;
+  color: #a4b0bc !important;
   font-size: 0.9rem;
   font-weight: 700;
+  transition: all 0.25s ease;
 }
 
-nav a:hover {
-  color: white;
-  background: rgba(181, 237, 99, 0.1);
+.app-navbar .nav-link:hover {
+  color: #b5ed63 !important;
+  background: rgba(181, 237, 99, 0.08);
 }
 
-nav a.activo {
-  color: #b5ed63;
+.app-navbar .nav-link.activo {
+  color: #b5ed63 !important;
   background: rgba(181, 237, 99, 0.12);
   box-shadow: inset 0 -2px #b5ed63;
 }
 
-nav button {
-  padding: 10px 17px;
+/* ========================================
+   BOTONES
+======================================== */
+
+/* Iniciar sesión */
+.app-navbar .btn-primary {
+  padding: 10px 19px;
+  border: 1px solid #b5ed63 !important;
   border-radius: 9px;
-  background: #a78bfa;
-  color: #171022;
-  font-size: 0.85rem;
+  background: #b5ed63 !important;
+  color: #101923 !important;
+  font-weight: 800;
+  transition: all 0.25s ease;
 }
 
-nav button:hover {
-  background: white;
+.app-navbar .btn-primary:hover {
+  background: #9bd64d !important;
+  border-color: #9bd64d !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(181, 237, 99, 0.18);
 }
 
-@media (max-width: 600px) {
-  nav {
-    gap: 5px;
-    padding: 12px 8px;
+/* Cerrar sesión */
+.app-navbar .btn-outline-light {
+  padding: 10px 19px;
+  border: 1px solid #b5ed63 !important;
+  border-radius: 9px;
+  background: transparent !important;
+  color: #b5ed63 !important;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.app-navbar .btn-outline-light:hover {
+  background: #b5ed63 !important;
+  color: #101923 !important;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   BOTÓN HAMBURGUESA
+======================================== */
+
+.app-navbar .navbar-toggler {
+  padding: 8px 11px;
+  border: 1px solid rgba(181, 237, 99, 0.5) !important;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(181, 237, 99, 0.15);
+}
+
+.app-navbar .navbar-toggler-icon {
+  filter: brightness(0) saturate(100%) invert(83%) sepia(33%)
+    saturate(650%) hue-rotate(34deg) brightness(105%);
+}
+
+/* ========================================
+   DISEÑO RESPONSIVO
+======================================== */
+
+@media (max-width: 991.98px) {
+  .app-navbar {
+    padding: 12px 16px;
   }
 
-  nav::before {
+  .app-navbar .navbar-collapse {
+    padding-top: 12px;
+  }
+
+  .app-navbar .navbar-nav {
+    padding: 10px 0;
+    align-items: stretch !important;
+  }
+
+  .app-navbar .nav-link {
+    margin: 3px 0;
+    padding: 12px;
+  }
+
+  .app-navbar .nav-item .btn {
+    display: block;
     width: 100%;
-    margin: 0 0 8px;
-    text-align: center;
+    margin: 8px 0 0 !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .app-navbar .navbar-brand {
+    font-size: 16px;
   }
 
-  nav a,
-  nav button {
+  .marca-icono {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+
+/* ========================================
+   MENÚ DESPLEGABLE DE USUARIO
+======================================== */
+
+.app-navbar .btn-usuario {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border: 1px solid rgba(181, 237, 99, 0.5);
+  border-radius: 9px;
+  background: rgba(181, 237, 99, 0.08);
+  color: #b5ed63;
+  font-weight: 700;
+}
+
+.app-navbar .btn-usuario:hover,
+.app-navbar .btn-usuario:focus {
+  background: rgba(181, 237, 99, 0.16);
+  color: #b5ed63;
+  border-color: #b5ed63;
+  box-shadow: none;
+}
+
+.app-navbar .icono-usuario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #b5ed63;
+  color: #101923;
+  font-weight: 900;
+}
+
+/* Contenedor del menú */
+.app-navbar .menu-usuario {
+  min-width: 190px;
+  margin-top: 10px;
+  padding: 8px;
+  background: #15212b;
+  border: 1px solid rgba(181, 237, 99, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.app-navbar .menu-usuario .dropdown-header {
+  padding: 10px;
+  color: #b5ed63;
+  font-weight: 800;
+}
+
+.app-navbar .menu-usuario .dropdown-item {
+  padding: 10px;
+  border-radius: 7px;
+  color: #f4f7fa;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.app-navbar .menu-usuario .dropdown-item:hover,
+.app-navbar .menu-usuario .dropdown-item:focus {
+  background: rgba(181, 237, 99, 0.12);
+  color: #b5ed63;
+}
+
+
+/* MODAL DE CONFIRMACION */
+
+.modal-confirmacion .modal-content {
+  background: #101923;
+  color: #f4f7fa;
+  border: 1px solid rgba(181, 237, 99, 0.35);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-confirmacion .modal-header {
+  background: #15212b;
+  border-bottom: 1px solid rgba(181, 237, 99, 0.2);
+  padding: 20px;
+}
+
+.modal-confirmacion .modal-title {
+  color: #b5ed63;
+  font-weight: 800;
+}
+
+.modal-confirmacion .btn-close {
+  filter: invert(1);
+}
+
+.modal-confirmacion .modal-body {
+  padding: 25px 20px;
+  color: #f4f7fa;
+}
+
+.modal-confirmacion .modal-detalle {
+  color: #a4b0bc;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.modal-confirmacion .modal-footer {
+  border-top: 1px solid rgba(181, 237, 99, 0.15);
+  padding: 15px 20px;
+}
+
+.modal-confirmacion .btn-cancelar {
+  background: transparent;
+  color: #f4f7fa;
+  border: 1px solid #65717d;
+}
+
+.modal-confirmacion .btn-cancelar:hover {
+  background: #253340;
+}
+
+.modal-confirmacion .btn-confirmar {
+  background: #b5ed63;
+  color: #101923;
+  border: 1px solid #b5ed63;
+  font-weight: 700;
+}
+
+.modal-confirmacion .btn-confirmar:hover {
+  background: #82c943;
+  border-color: #82c943;
+}
+
+/* BOTON DEL MENU LATERAL */
+
+.app-navbar .btn-menu-lateral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-left: 15px;
+  padding: 9px 15px;
+  background: rgba(181, 237, 99, 0.10);
+  color: #b5ed63;
+  border: 1px solid rgba(181, 237, 99, 0.45);
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-navbar .btn-menu-lateral:hover {
+  background: #b5ed63;
+  color: #101923;
+  border-color: #b5ed63;
+}
+
+
+/* ========================================
+   MENU LATERAL OFFCANVAS
+======================================== */
+
+/* Fondo oscuro detrás del panel */
+.fondo-menu-lateral {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.65) !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 250ms ease, visibility 0s linear 250ms;
+  appearance: none;
+  box-shadow: none;
+}
+
+.fondo-menu-lateral.visible {
+  background-color: rgba(0, 0, 0, 0.65) !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 250ms ease;
+}
+
+/* Panel lateral */
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  max-width: 85vw;
+  padding: 0;
+  background: #101923;
+  border-right: 1px solid rgba(181, 237, 99, 0.3);
+  box-shadow: 15px 0 45px rgba(0, 0, 0, 0.45);
+  transform: translateX(-105%);
+  visibility: hidden;
+  transition: transform 250ms ease, visibility 0s linear 250ms;
+}
+
+.menu-lateral.abierto {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 250ms ease, visibility 0s;
+}
+
+/* Encabezado */
+.menu-lateral-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 22px;
+  background: #15212b;
+  border-bottom: 1px solid rgba(181, 237, 99, 0.2);
+}
+
+.menu-lateral-header h2 {
+  margin: 6px 0 0;
+  color: #f4f7fa;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.menu-etiqueta {
+  color: #b5ed63;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Botón cerrar */
+.btn-cerrar-lateral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(181, 237, 99, 0.3);
+  border-radius: 9px;
+  background: transparent;
+  color: #b5ed63;
+  font-size: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cerrar-lateral:hover {
+  background: #b5ed63;
+  color: #101923;
+}
+
+/* Contenido y enlaces */
+.menu-lateral-contenido {
+  flex: 1;
+  padding: 25px 16px;
+}
+
+.menu-seccion {
+  margin: 0 10px 15px;
+  color: #7f8d9a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.menu-lateral-contenido a,
+.menu-lateral-contenido .enlace-lateral {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 13px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #c5ced6;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-lateral-contenido a span,
+.menu-lateral-contenido .enlace-lateral span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  color: #b5ed63;
+  font-size: 19px;
+}
+
+.menu-lateral-contenido a:hover,
+.menu-lateral-contenido .enlace-lateral:hover,
+.menu-lateral-contenido a.seleccionado {
+  background: rgba(181, 237, 99, 0.1);
+  border-color: rgba(181, 237, 99, 0.2);
+  color: #b5ed63;
+}
+
+/* Pie del panel */
+.menu-lateral-footer {
+  padding: 20px 22px;
+  border-top: 1px solid rgba(181, 237, 99, 0.15);
+}
+
+.menu-lateral-footer span {
+  color: #b5ed63;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.menu-lateral-footer p {
+  margin: 6px 0 0;
+  color: #8d9aa6;
+  font-size: 12px;
+}
+
+/* ========================================
+   AJUSTES RESPONSIVOS DEL NAVBAR
+======================================== */
+
+@media (max-width: 991.98px) {
+  .app-navbar {
+    padding: 10px 14px;
+  }
+
+  .app-navbar > .container-fluid {
+    flex-wrap: wrap;
+  }
+
+  .app-navbar .navbar-brand {
+    margin-right: 0;
+    font-size: 16px;
+  }
+
+  .app-navbar .btn-menu-lateral {
+    margin-left: auto;
+    margin-right: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .app-navbar .navbar-toggler {
+    flex-shrink: 0;
+  }
+
+  .app-navbar .navbar-collapse {
+    flex-basis: 100%;
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  .app-navbar .navbar-nav {
+    width: 100%;
+    align-items: stretch !important;
+  }
+
+  .app-navbar .nav-link {
+    padding: 12px 14px;
+  }
+
+  .app-navbar .nav-item .btn {
+    width: 100%;
+    margin: 7px 0 !important;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 400px) {
+  .app-navbar {
     padding: 9px 10px;
-    font-size: 0.8rem;
+  }
+
+  .app-navbar .navbar-brand {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .marca-icono {
+    width: 30px;
+    height: 30px;
+    margin-right: 7px;
+  }
+
+  .app-navbar .btn-menu-lateral {
+    padding: 7px 9px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  .app-navbar .navbar-toggler {
+    padding: 6px 8px;
+  }
+
+  .menu-lateral {
+    width: 280px;
+  }
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .menu-lateral,
+  .fondo-menu-lateral,
+  .menu-lateral-contenido a,
+  .btn-cerrar-lateral {
+    transition: none !important;
   }
 }

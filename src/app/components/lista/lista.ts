@@ -1,14 +1,18 @@
-
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { ApiService, PostRespuesta } from '../../services/api';
 import { Personaje, RespuestaApi } from '../../models/personaje.interface';
 import { Tarjeta } from '../tarjeta/tarjeta';
+import { listaAnimacion } from '../../animations/lista.animation';
 
 @Component({
   selector: 'app-lista',
-  imports: [Tarjeta],
+  standalone: true,
+  imports: [
+    Tarjeta
+  ],
   templateUrl: './lista.html',
-  styleUrl: './lista.css'
+  styleUrl: './lista.css',
+  animations: [listaAnimacion]
 })
 export class Lista implements OnInit {
 
@@ -169,5 +173,12 @@ export class Lista implements OnInit {
         console.error('Error al enviar el formulario:', err);
       }
     });
+  }
+
+  // Quitar personaje del catálogo
+  quitarPersonaje(id: number): void {
+    this.personajes.update(lista =>
+      lista.filter(personaje => personaje.id !== id)
+    );
   }
 }

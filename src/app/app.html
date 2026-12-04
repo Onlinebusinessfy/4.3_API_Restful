@@ -1,29 +1,243 @@
-<nav>
 
-  <a routerLink="/inicio" routerLinkActive="activo">
-    Inicio
-  </a>
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+  <div class="container-fluid">
 
-  <a routerLink="/catalogo" routerLinkActive="activo">
-    Catálogo
-  </a>
-
-  <a routerLink="/admin" routerLinkActive="activo">
-    Admin
-  </a>
-
-  @if (auth.isLoggedIn()) {
-    <button (click)="cerrarSesion()">
-      Cerrar sesión
-    </button>
-  }
-
-  @if (!auth.isLoggedIn()) {
-    <a routerLink="/login" routerLinkActive="activo">
-      Iniciar sesión
+    <!-- Marca -->
+    <a class="navbar-brand" routerLink="/inicio">
+      <span class="marca-icono">R</span> Rick & Morty
     </a>
-  }
 
+    <!-- Botón del menú lateral -->
+    <button
+      type="button"
+      class="btn btn-menu-lateral"
+      (click)="abrirMenuLateral()"
+      aria-label="Abrir menú lateral">
+      ☰ <span>Menú</span>
+    </button>
+
+    <!-- Botón responsive -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="menuCerrado = !menuCerrado"
+      [attr.aria-expanded]="!menuCerrado"
+      aria-label="Mostrar u ocultar navegación">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navegación principal -->
+    <div class="collapse navbar-collapse" [ngbCollapse]="menuCerrado">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/inicio"
+            routerLinkActive="activo"
+            (click)="menuCerrado = true">
+            Inicio
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/catalogo"
+            routerLinkActive="activo"
+            (click)="menuCerrado = true">
+            Catálogo
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/admin"
+            routerLinkActive="activo"
+            (click)="menuCerrado = true">
+            Admin
+          </a>
+        </li>
+
+        @if (auth.isLoggedIn()) {
+          <li ngbDropdown class="nav-item dropdown ms-lg-3">
+
+            <button
+              type="button"
+              class="btn btn-usuario dropdown-toggle"
+              ngbDropdownToggle>
+              <span class="icono-usuario">U</span>
+              Mi cuenta
+            </button>
+
+            <div
+              ngbDropdownMenu
+              class="dropdown-menu dropdown-menu-end menu-usuario">
+
+              <h6 class="dropdown-header">Sesión iniciada</h6>
+
+              <button
+                type="button"
+                ngbDropdownItem
+                (click)="abrirConfirmacion()">
+                Cerrar sesión
+              </button>
+
+            </div>
+          </li>
+        }
+
+        @if (!auth.isLoggedIn()) {
+          <li class="nav-item">
+            <a
+              class="btn btn-primary ms-lg-3 mt-2 mt-lg-0"
+              routerLink="/login"
+              routerLinkActive="activo"
+              (click)="menuCerrado = true">
+              Iniciar sesión
+            </a>
+          </li>
+        }
+
+      </ul>
+    </div>
+  </div>
 </nav>
 
+<!-- Contenido de las páginas -->
 <router-outlet />
+
+<!-- Fondo oscuro del menú lateral -->
+<button
+  type="button"
+  class="fondo-menu-lateral"
+  [class.visible]="menuLateralAbierto"
+  (click)="cerrarMenuLateral()"
+  [attr.aria-hidden]="!menuLateralAbierto"
+  [attr.tabindex]="menuLateralAbierto ? 0 : -1"
+  aria-label="Cerrar menú lateral">
+</button>
+
+<!-- Menú lateral Offcanvas -->
+<aside
+  class="menu-lateral"
+  [class.abierto]="menuLateralAbierto"
+  [attr.aria-hidden]="!menuLateralAbierto">
+
+  <!-- Encabezado -->
+  <div class="menu-lateral-header">
+    <div>
+      <span class="menu-etiqueta">DIMENSION C-137</span>
+      <h2>Rick & Morty</h2>
+    </div>
+
+    <button
+      type="button"
+      class="btn-cerrar-lateral"
+      (click)="cerrarMenuLateral()"
+      aria-label="Cerrar menú">
+      ×
+    </button>
+  </div>
+
+  <!-- Opciones -->
+  <div class="menu-lateral-contenido">
+
+    <p class="menu-seccion">NAVEGACIÓN</p>
+
+    <a
+      routerLink="/inicio"
+      routerLinkActive="seleccionado"
+      (click)="cerrarMenuLateral()">
+      <span>⌂</span>
+      Inicio
+    </a>
+
+    <a
+      routerLink="/catalogo"
+      routerLinkActive="seleccionado"
+      (click)="cerrarMenuLateral()">
+      <span>✦</span>
+      Catálogo
+    </a>
+
+    <a
+      routerLink="/admin"
+      routerLinkActive="seleccionado"
+      (click)="cerrarMenuLateral()">
+      <span>⚙</span>
+      Administración
+    </a>
+
+    @if (auth.isLoggedIn()) {
+      <button
+        type="button"
+        class="enlace-lateral"
+        (click)="cerrarMenuLateral(); abrirConfirmacion()">
+        <span>↪</span>
+        Cerrar sesión
+      </button>
+    }
+
+    @if (!auth.isLoggedIn()) {
+      <a
+        routerLink="/login"
+        routerLinkActive="seleccionado"
+        (click)="cerrarMenuLateral()">
+        <span>⇥</span>
+        Iniciar sesión
+      </a>
+    }
+
+  </div>
+
+  <!-- Pie -->
+  <div class="menu-lateral-footer">
+    <span>RICK & MORTY</span>
+    <p>Explora diferentes dimensiones.</p>
+  </div>
+
+</aside>
+
+<!-- Ventana modal para confirmar el cierre de sesión -->
+<ng-template #modalCerrar let-modal>
+
+  <div class="modal-header">
+    <h5 class="modal-title">Confirmar cierre de sesión</h5>
+
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Cerrar"
+      (click)="modal.dismiss()">
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <p>¿Estás seguro de que deseas cerrar tu sesión?</p>
+
+    <p class="modal-detalle">
+      Tendrás que iniciar sesión nuevamente para acceder al panel administrativo.
+    </p>
+  </div>
+
+  <div class="modal-footer">
+
+    <button
+      type="button"
+      class="btn btn-cancelar"
+      (click)="modal.dismiss()">
+      Cancelar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-confirmar"
+      (click)="modal.close('confirmar')">
+      Sí, cerrar sesión
+    </button>
+
+  </div>
+
+</ng-template>

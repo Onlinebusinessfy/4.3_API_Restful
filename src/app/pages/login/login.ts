@@ -1,3 +1,4 @@
+
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -8,43 +9,7 @@ import { AuthService } from '../../services/auth';
   selector: 'app-login',
   standalone: true,
   imports: [FormsModule],
-  template: `
-    <section class="login">
-
-      <h1>Iniciar sesión</h1>
-
-      <form (ngSubmit)="iniciarSesion()">
-
-        <label>Usuario</label>
-
-        <input
-          type="text"
-          [(ngModel)]="usuario"
-          name="usuario"
-          required
-        >
-
-        <label>Contraseña</label>
-
-        <input
-          type="password"
-          [(ngModel)]="password"
-          name="password"
-          required
-        >
-
-        <button type="submit">
-          Entrar
-        </button>
-
-      </form>
-
-      @if (error) {
-        <p>Usuario o contraseña incorrectos.</p>
-      }
-
-    </section>
-  `
+  templateUrl: './login.html'
 })
 export class Login {
 
@@ -63,6 +28,7 @@ export class Login {
     );
 
     if (correcto) {
+      this.error = false;
       this.router.navigate(['/admin']);
     } else {
       this.error = true;

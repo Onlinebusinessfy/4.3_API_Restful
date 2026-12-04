@@ -59,7 +59,7 @@ h1, h2, h3 {
 
 /* Botones generales */
 
-button {
+button:not(.btn):not(.navbar-toggler):not(.fondo-menu-lateral) {
   border: none;
   border-radius: 10px;
   padding: 12px 22px;
@@ -67,6 +67,11 @@ button {
   color: #14200e;
   font-weight: 800;
   transition: 0.25s ease;
+}
+
+button:not(.btn):not(.navbar-toggler):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(181, 237, 99, 0.2);
 }
 
 button:hover {
@@ -378,5 +383,200 @@ app-tarjeta {
 
   .inicio h1 {
     letter-spacing: -1px;
+  }
+}
+
+
+/* ========================================
+   PANEL DE ADMINISTRACIÓN - RICK & MORTY
+======================================== */
+
+.admin {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 65px 25px;
+  color: #f4f7fa;
+}
+
+.admin-contenido {
+  width: 100%;
+}
+
+/* Encabezado */
+.admin h1 {
+  margin: 12px 0;
+  color: #b5ed63;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 800;
+}
+
+.admin .subtitulo {
+  color: #b5ed63;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.admin .descripcion {
+  max-width: 650px;
+  color: #a4b0bc;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* Tarjeta principal */
+.admin .admin-card {
+  overflow: hidden;
+  background: #101923 !important;
+  border: 1px solid rgba(181, 237, 99, 0.25) !important;
+  border-radius: 18px;
+  color: #f4f7fa !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.admin .admin-card .card-body {
+  padding: 35px;
+  background: transparent;
+}
+
+.admin .admin-card .card-title {
+  color: #b5ed63 !important;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.admin .admin-card .card-text {
+  color: #a4b0bc !important;
+  margin-bottom: 25px;
+}
+
+/* Etiquetas */
+.admin .form-label {
+  display: block;
+  color: #f4f7fa !important;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Área de texto */
+.admin .form-control {
+  width: 100%;
+  min-height: 140px;
+  padding: 15px;
+  background: #080d13 !important;
+  color: #f4f7fa !important;
+  border: 1px solid rgba(181, 237, 99, 0.25) !important;
+  border-radius: 10px;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin .form-control::placeholder {
+  color: #71808d !important;
+}
+
+.admin .form-control:focus {
+  background: #080d13 !important;
+  color: #f4f7fa !important;
+  border-color: #b5ed63 !important;
+  box-shadow: 0 0 0 3px rgba(181, 237, 99, 0.12) !important;
+}
+
+/* Botón guardar */
+.admin .btn-primary {
+  padding: 12px 24px;
+  background: #b5ed63 !important;
+  color: #101923 !important;
+  border: 1px solid #b5ed63 !important;
+  border-radius: 9px;
+  font-weight: 800;
+  transition: all 0.25s ease;
+}
+
+.admin .btn-primary:hover {
+  background: #9bd64d !important;
+  border-color: #9bd64d !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(181, 237, 99, 0.15);
+}
+
+/* Mensaje de error */
+.admin .alert-danger {
+  background: rgba(220, 53, 69, 0.12) !important;
+  color: #ff8d98 !important;
+  border: 1px solid rgba(220, 53, 69, 0.35) !important;
+  border-radius: 10px;
+}
+
+/* Nota inferior */
+.admin .nota-admin {
+  margin-top: 25px;
+  padding: 15px 18px;
+  background: rgba(181, 237, 99, 0.06);
+  border-left: 3px solid #b5ed63;
+  border-radius: 0 9px 9px 0;
+  color: #a4b0bc;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Móviles */
+@media (max-width: 576px) {
+  .admin {
+    padding: 35px 16px;
+  }
+
+  .admin .admin-card .card-body {
+    padding: 22px;
+  }
+
+  .admin .btn-primary {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   VIEW TRANSITIONS - CAMBIO ENTRE PÁGINAS
+======================================== */
+
+::view-transition-old(root) {
+  animation: salida-pagina 250ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: entrada-pagina 350ms ease-out both;
+}
+
+@keyframes salida-pagina {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes entrada-pagina {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respetar la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

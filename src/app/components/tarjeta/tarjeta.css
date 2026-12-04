@@ -28,3 +28,91 @@
   margin-top: auto;
   padding: 11px 18px;
 }
+
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Tarjeta del personaje */
+.personaje-card {
+  height: 100%;
+  overflow: hidden;
+  background: #15212b;
+  border: 1px solid rgba(181, 237, 99, 0.15) !important;
+  border-radius: 16px;
+  color: #f4f7fa;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.personaje-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  border-color: rgba(181, 237, 99, 0.5) !important;
+}
+
+/* Imagen */
+.personaje-card .card-img-top {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Información */
+.personaje-card .card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.personaje-card .card-title {
+  color: #b5ed63;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.personaje-card .card-text {
+  color: #c4cbd2;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.personaje-card .card-text strong {
+  color: #f4f7fa;
+}
+
+/* Badge */
+.personaje-card .badge {
+  margin-left: 5px;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+/* Botón */
+.personaje-card .btn-primary {
+  margin-top: auto;
+  padding: 10px;
+  border: none;
+  border-radius: 9px;
+  background: #b5ed63;
+  color: #101923;
+  font-weight: 800;
+}
+
+.personaje-card .btn-primary:hover {
+  background: #9bd64d;
+  color: #101923;
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .personaje-card {
+    transition: none;
+  }
+
+  .personaje-card:hover {
+    transform: none;
+  }
+}

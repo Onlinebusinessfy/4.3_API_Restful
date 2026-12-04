@@ -1,20 +1,49 @@
-<div class="tarjeta">
-  <img [src]="personaje().image" [alt]="personaje().name">
 
-  <div class="informacion">
-    <h2>{{ personaje().name }}</h2>
+<div class="card personaje-card h-100">
 
-    <p>
-      <strong>Especie:</strong> {{ personaje().species }}
+  <!-- Imagen del personaje -->
+  <img
+    [src]="personaje().image"
+    [alt]="personaje().name"
+    class="card-img-top"
+    loading="lazy"
+  >
+
+  <!-- Información -->
+  <div class="card-body">
+
+    <h5 class="card-title">
+      {{ personaje().name }}
+    </h5>
+
+    <p class="card-text">
+      <strong>Especie:</strong>
+      {{ personaje().species }}
     </p>
 
-    <p>
-      <strong>Estado:</strong> {{ personaje().status }}
+    <p class="card-text">
+      <strong>Estado:</strong>
+
+      @if (personaje().status === 'Alive') {
+        <span class="badge bg-success">Vivo</span>
+      } @else if (personaje().status === 'Dead') {
+        <span class="badge bg-danger">Muerto</span>
+      } @else {
+        <span class="badge bg-secondary">Desconocido</span>
+      }
+
     </p>
 
-    <a [routerLink]="['/catalogo', personaje().id]">
+    <a
+      class="btn btn-primary w-100"
+      [routerLink]="['/catalogo', personaje().id]">
       Ver detalles
     </a>
 
+    <button type="button" class="btn btn-outline-danger w-100 mt-2" (click)="quitar.emit(personaje().id)">
+      Quitar personaje
+    </button>
+
   </div>
+
 </div>
